@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 Zion Street - Utility Contributions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #0d1117;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #161b22;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid #30363d;
+        }
+
+        .header {
+            background: #0d1117;
+            color: #e6edf3;
+            padding: 28px 32px;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .header h1 span {
+            color: #2f81f7;
+        }
+
+        .header p {
+            color: #8b949e;
+            font-size: 0.95em;
+        }
+
+        .table-container {
+            padding: 24px;
+            overflow-x: auto;
+            background: #161b22;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0d1117;
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 0.95em;
+        }
+
+        th {
+            background: #1f252e;
+            color: #e6edf3;
+            font-weight: 500;
+            padding: 16px 12px;
+            text-align: center;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #30363d;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 12px;
+            text-align: center;
+            border-bottom: 1px solid #21262d;
+            color: #e6edf3;
+        }
+
+        /* Subtle alternating row colors */
+        tbody tr:nth-child(even) {
+            background: #0d1117;
+        }
+
+        tbody tr:nth-child(odd) {
+            background: #151b23;
+        }
+
+        /* Very subtle column differentiation - barely noticeable */
+        th:nth-child(1) { background: #1f252e; } /* Round */
+        th:nth-child(2) { background: #1f252e; } /* Flat 2 */
+        th:nth-child(3) { background: #1f252e; } /* Flat 3 */
+        th:nth-child(4) { background: #1f252e; } /* Flat 4 */
+        th:nth-child(5) { background: #1f252e; } /* Flat 5 */
+        th:nth-child(6) { background: #1f252e; } /* Flat 6 */
+        th:nth-child(7) { background: #1f252e; } /* Flat 7 */
+        th:nth-child(8) { background: #1f252e; } /* Flat 8 */
+        th:nth-child(9) { background: #1f2a37; } /* Total - slightly different */
+
+        td:nth-child(9) {
+            color: #79c0ff;
+            font-weight: 500;
+            border-left: 1px solid #30363d;
+        }
+
+        tr:hover td {
+            background: #262c36 !important;
+            transition: background 0.15s ease;
+        }
+
+        .total-row {
+            background: #1f252e !important;
+            font-weight: 600;
+        }
+
+        .total-row td {
+            background: #1f252e !important;
+            border-top: 2px solid #30363d;
+            color: #e6edf3;
+            font-weight: 600;
+        }
+
+        .total-row td:nth-child(9) {
+            color: #ff7b72;
+            font-weight: 700;
+        }
+
+        .contribution-amount {
+            font-family: 'SF Mono', 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+
+        .empty-amount {
+            color: #6e7681;
+        }
+
+        .summary-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 24px;
+            background: #0d1117;
+            border-top: 1px solid #30363d;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            background: #161b22;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+        }
+
+        .card h3 {
+            color: #8b949e;
+            font-size: 0.85em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .card .amount {
+            color: #e6edf3;
+            font-size: 1.8em;
+            font-weight: 600;
+            font-family: 'SF Mono', 'Courier New', monospace;
+            line-height: 1.2;
+        }
+
+        .card .subtitle {
+            color: #6e7681;
+            font-size: 0.85em;
+            margin-top: 8px;
+        }
+
+        .recent-activity {
+            background: #161b22;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+        }
+
+        .recent-activity h3 {
+            color: #8b949e;
+            font-size: 0.85em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .activity-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #21262d;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-date {
+            color: #8b949e;
+            font-size: 0.9em;
+        }
+
+        .activity-flats {
+            color: #e6edf3;
+            font-weight: 500;
+        }
+
+        .activity-amount {
+            color: #79c0ff;
+            font-family: 'SF Mono', 'Courier New', monospace;
+        }
+
+        .footer {
+            background: #0d1117;
+            color: #6e7681;
+            padding: 16px 24px;
+            text-align: center;
+            border-top: 1px solid #30363d;
+            font-size: 0.85em;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3d444d;
+        }
+
+        @media (max-width: 900px) {
+            .summary-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.6em;
+            }
+            
+            .table-container {
+                padding: 12px;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+                font-size: 0.85em;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 <span>15 Zion Street</span></h1>
+            <p>Utility Contribution Tracker</p>
+        </div>
+
+        <div class="table-container">
+            <table id="contribution-table">
+                <thead>
+                    <tr>
+                        <th>Round</th>
+                        <th>Flat 2</th>
+                        <th>Flat 3</th>
+                        <th>Flat 4</th>
+                        <th>Flat 5</th>
+                        <th>Flat 6</th>
+                        <th>Flat 7</th>
+                        <th>Flat 8</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <!-- Table will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="summary-section">
+            <div class="summary-cards" id="summary-cards">
+                <!-- Summary cards will be populated by JavaScript -->
+            </div>
+            <div class="recent-activity" id="recent-activity">
+                <h3>📋 Recent Activity</h3>
+                <div id="activity-list">
+                    <!-- Activity will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 15 Zion Street Utility Committee • Last Updated: February 2026</p>
+        </div>
+    </div>
+
+    <script>
+        // Contribution data
+        const contributions = [
+            { name: "1st", flats: {2: 0, 3: 10000, 4: 10000, 5: 10000, 6: 10000, 7: 10000, 8: 10000} },
+            { name: "2nd", flats: {2: 5000, 3: 5000, 4: 5000, 5: 5000, 6: 5000, 7: 5000, 8: 5000} },
+            { name: "3rd", flats: {2: 10000, 3: 10000, 4: 10000, 5: 10000, 6: 10000, 7: 10000, 8: 10000} },
+            { name: "4th", flats: {2: 4200, 3: 4200, 4: 4200, 5: 5000, 6: 4200, 7: 4200, 8: 4200} },
+            { name: "5th", flats: {2: 0, 3: 10000, 4: 10000, 5: 10000, 6: 10000, 7: 10000, 8: 10000} },
+            { name: "6th", flats: {2: 10000, 3: 10000, 4: 10000, 5: 10000, 6: 10000, 7: 10000, 8: 10000} },
+            { name: "7th", flats: {2: 10000, 3: 10000, 4: 10000, 5: 10000, 6: 10000, 7: 10000, 8: 10000} },
+            { name: "8th", flats: {2: 0, 3: 0, 4: 10000, 5: 10000, 6: 10000, 7: 10000, 8: 10000} },
+            { name: "9th", flats: {2: 10000, 3: 10000, 4: 10000, 5: 10000, 6: 10000, 7: 10000, 8: 10000} },
+            { name: "10th", flats: {2: 0, 3: 10000, 4: 10000, 5: 10000, 6: 10000, 7: 10000, 8: 10000} },
+            { name: "11th", flats: {2: 0, 3: 10000, 4: 10000, 5: 10000, 6: 10000, 7: 10000, 8: 0} },
+            { name: "12th", flats: {2: 0, 3: 10000, 4: 10000, 5: 10000, 6: 10000, 7: 10000, 8: 10000} },
+            { name: "13th", flats: {2: 0, 3: 0, 4: 15000, 5: 15000, 6: 15000, 7: 15000, 8: 15000} }
+        ];
+
+        const flatNumbers = [2, 3, 4, 5, 6, 7, 8];
+
+        // Function to format currency
+        function formatCurrency(amount) {
+            if (amount === 0) return '—';
+            return `₦${amount.toLocaleString()}`;
+        }
+
+        // Calculate totals per flat
+        function calculateFlatTotals() {
+            const totals = {};
+            flatNumbers.forEach(flat => {
+                totals[flat] = contributions.reduce((sum, contrib) => sum + (contrib.flats[flat] || 0), 0);
+            });
+            return totals;
+        }
+
+        // Calculate totals per contribution
+        function calculateContributionTotals() {
+            return contributions.map(contrib => {
+                return flatNumbers.reduce((sum, flat) => sum + (contrib.flats[flat] || 0), 0);
+            });
+        }
+
+        // Calculate grand total
+        function calculateGrandTotal() {
+            const flatTotals = calculateFlatTotals();
+            return flatNumbers.reduce((sum, flat) => sum + flatTotals[flat], 0);
+        }
+
+        // Populate table
+        function populateTable() {
+            const tbody = document.getElementById('table-body');
+            const flatTotals = calculateFlatTotals();
+            const contribTotals = calculateContributionTotals();
+
+            contributions.forEach((contrib, index) => {
+                const row = document.createElement('tr');
+                
+                // Contribution name
+                const nameCell = document.createElement('td');
+                nameCell.textContent = contrib.name;
+                nameCell.style.fontWeight = '500';
+                nameCell.style.color = '#8b949e';
+                row.appendChild(nameCell);
+
+                // Flat contributions
+                flatNumbers.forEach(flat => {
+                    const cell = document.createElement('td');
+                    cell.className = 'contribution-amount';
+                    const amount = contrib.flats[flat] || 0;
+                    if (amount === 0) {
+                        cell.textContent = '—';
+                        cell.style.color = '#6e7681';
+                    } else {
+                        cell.textContent = formatCurrency(amount);
+                    }
+                    row.appendChild(cell);
+                });
+
+                // Contribution total
+                const totalCell = document.createElement('td');
+                totalCell.className = 'contribution-amount';
+                totalCell.textContent = formatCurrency(contribTotals[index]);
+                if (contribTotals[index] > 0) {
+                    totalCell.style.color = '#79c0ff';
+                }
+                row.appendChild(totalCell);
+
+                tbody.appendChild(row);
+            });
+
+            // Add total row
+            const totalRow = document.createElement('tr');
+            totalRow.className = 'total-row';
+            
+            const totalLabelCell = document.createElement('td');
+            totalLabelCell.textContent = 'TOTAL';
+            totalLabelCell.style.fontWeight = '600';
+            totalRow.appendChild(totalLabelCell);
+
+            flatNumbers.forEach(flat => {
+                const cell = document.createElement('td');
+                cell.textContent = formatCurrency(flatTotals[flat]);
+                cell.style.fontWeight = '600';
+                totalRow.appendChild(cell);
+            });
+
+            const grandTotalCell = document.createElement('td');
+            grandTotalCell.textContent = formatCurrency(calculateGrandTotal());
+            grandTotalCell.style.fontWeight = '700';
+            grandTotalCell.style.color = '#ff7b72';
+            totalRow.appendChild(grandTotalCell);
+
+            tbody.appendChild(totalRow);
+        }
+
+        // Populate summary cards
+        function populateSummary() {
+            const summaryDiv = document.getElementById('summary-cards');
+            const flatTotals = calculateFlatTotals();
+            
+            // Find highest contributor
+            let highestFlat = 2;
+            let highestAmount = flatTotals[2];
+            flatNumbers.forEach(flat => {
+                if (flatTotals[flat] > highestAmount) {
+                    highestAmount = flatTotals[flat];
+                    highestFlat = flat;
+                }
+            });
+
+            // Calculate average per flat
+            const average = Math.round(calculateGrandTotal() / flatNumbers.length);
+
+            // Count total contributions
+            const totalContributions = contributions.reduce((sum, contrib) => {
+                return sum + flatNumbers.filter(flat => contrib.flats[flat] > 0).length;
+            }, 0);
+
+            const cards = [
+                { title: 'Total Collected', amount: calculateGrandTotal(), subtitle: 'Across all rounds' },
+                { title: 'Average per Flat', amount: average, subtitle: 'Overall average' },
+                { title: 'Most Active', amount: `Flat ${highestFlat}`, subtitle: `₦${highestAmount.toLocaleString()} total` },
+                { title: 'Total Rounds', amount: contributions.length, subtitle: `${totalContributions} individual payments` }
+            ];
+
+            cards.forEach(card => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'card';
+                
+                const title = document.createElement('h3');
+                title.textContent = card.title;
+                
+                const amount = document.createElement('div');
+                amount.className = 'amount';
+                if (card.title === 'Most Active' || card.title === 'Total Rounds') {
+                    amount.textContent = card.amount;
+                } else {
+                    amount.innerHTML = `₦${card.amount.toLocaleString()}`;
+                }
+                
+                const subtitle = document.createElement('div');
+                subtitle.className = 'subtitle';
+                subtitle.textContent = card.subtitle;
+                
+                cardDiv.appendChild(title);
+                cardDiv.appendChild(amount);
+                cardDiv.appendChild(subtitle);
+                
+                summaryDiv.appendChild(cardDiv);
+            });
+        }
+
+        // Populate recent activity
+        function populateActivity() {
+            const activityList = document.getElementById('activity-list');
+            
+            // Get last 3 contributions with most participants
+            const recent = [...contributions].reverse().slice(0, 3);
+            
+            recent.forEach(contrib => {
+                const activeFlats = flatNumbers.filter(flat => contrib.flats[flat] > 0);
+                const total = activeFlats.reduce((sum, flat) => sum + contrib.flats[flat], 0);
+                
+                const item = document.createElement('div');
+                item.className = 'activity-item';
+                
+                item.innerHTML = `
+                    <span class="activity-date">${contrib.name} Round</span>
+                    <span class="activity-flats">${activeFlats.length} flats</span>
+                    <span class="activity-amount">₦${total.toLocaleString()}</span>
+                `;
+                
+                activityList.appendChild(item);
+            });
+        }
+
+        // Initialize the page
+        populateTable();
+        populateSummary();
+        populateActivity();
+    </script>
+</body>
+</html>
